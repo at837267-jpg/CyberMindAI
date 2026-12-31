@@ -23,8 +23,15 @@ st.set_page_config(
     layout="wide"
 )
 
-BASE_DIR = Path(__file__).parent
+BASE_DIR = Path(__file__).resolve().parent
+
 MODEL_DIR = BASE_DIR / "models"
+
+if not (MODEL_DIR / "email_model_improved.pkl").exists():
+    if (BASE_DIR / "email_model_improved.pkl").exists():
+        MODEL_DIR = BASE_DIR
+    elif (BASE_DIR / "models" / "models" / "email_model_improved.pkl").exists():
+        MODEL_DIR = BASE_DIR / "models" / "models"
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 
